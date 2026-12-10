@@ -5,14 +5,14 @@
     "target": "esnext",
     "lib": ["es2019", "dom"],
     "noImplicitAny": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strictNullChecks": true,
     "importHelpers": true,
     "noEmit": true,
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    "include": ["src/**/*.ts", "tests/**/*.ts", "types/**/*.d.ts", "main.ts"],
-    "exclude": ["dist", "node_modules"]
-  }
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "types/**/*.d.ts", "main.ts"],
+  "exclude": ["dist", "node_modules"]
 }

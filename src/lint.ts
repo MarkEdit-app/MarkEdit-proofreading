@@ -1,4 +1,5 @@
-import { Dialect, LocalLinter, binary, type LintConfig } from 'harper.js';
+import { Dialect, LocalLinter, type LintConfig } from 'harper.js';
+import { binary } from 'harper.js/binary';
 import { MarkEdit } from 'markedit-api';
 import { getProofreadingSettings } from './settings';
 import { presetDisabledRules } from './rules';

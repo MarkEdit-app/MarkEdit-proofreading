@@ -994,10 +994,10 @@ globals@^17.4.0:
   resolved "https://registry.yarnpkg.com/globals/-/globals-17.4.0.tgz#33d7d297ed1536b388a0e2f4bcd0ff19c8ff91b5"
   integrity sha512-hjrNztw/VajQwOLsMNT1cbJiH2muO3OROCHnbehc8eY5JyD2gqz4AcMHPqgaOR59DjgUjYAYLeH699g/eWi2jw==
 
-harper.js@^1.9.0:
-  version "1.9.0"
-  resolved "https://registry.yarnpkg.com/harper.js/-/harper.js-1.9.0.tgz#0a2f15afa744fed2ee90b15b7f4c8570edbe94aa"
-  integrity sha512-Uj/RpweddkAC1sc5EXCDFo78+vWFkjTNsGlgkgV2qzAMF822Bsiy+N5gByUoqGaBrYbkR8ndYxNfoQtQ1Czn+Q==
+harper.js@^3.2.0:
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/harper.js/-/harper.js-3.2.0.tgz#34cfd9dc9c85fd9b9b3ed9c96db6dce6a83942fe"
+  integrity sha512-TDsvGAavw1G0tDNzAkzDkv2Q/Z0kRSXgA4cJepdiiqJ9AJH2dr68D40W7W5uKiskZES/u3mjfgIdOEXVZCdhtA==
   dependencies:
     fflate "^0.8.2"
 
