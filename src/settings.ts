@@ -5,6 +5,12 @@ const settingsKey = 'extension.markeditProofreading';
 
 export type LintPreset = 'strict' | 'standard' | 'relaxed';
 
+// Names match harper.js's `Dialect` enum keys. Kept as strings so this module stays free of the
+// harper.js runtime import; lint.ts maps them to the enum.
+export type DialectName = 'American' | 'British' | 'Australian' | 'Canadian' | 'Indian';
+
+const dialectNames: readonly string[] = ['American', 'British', 'Australian', 'Canadian', 'Indian'] satisfies DialectName[];
+
 type JSONObject = MarkEdit['userSettings'];
 type JSONValue = JSONObject[string];
 
@@ -14,6 +20,7 @@ export interface ProofreadingSettings {
   lintRuleOverrides: LintConfig;
   disabledLintKinds: string[];
   addToDict: boolean;
+  dialect: DialectName;
 }
 
 export function getProofreadingSettings(userSettings: JSONObject | undefined): ProofreadingSettings {
@@ -23,6 +30,7 @@ export function getProofreadingSettings(userSettings: JSONObject | undefined): P
     lintRuleOverrides: {},
     disabledLintKinds: [],
     addToDict: true,
+    dialect: 'American',
   };
 
   const root = asObject(userSettings);
@@ -40,8 +48,9 @@ export function getProofreadingSettings(userSettings: JSONObject | undefined): P
 
   const disabledLintKinds = parseStringArray(raw.disabledLintKinds);
   const addToDict = raw.addToDict !== false;
+  const dialect = parseDialect(raw.dialect);
 
-  return { autoLintDelay, lintPreset, lintRuleOverrides, disabledLintKinds, addToDict };
+  return { autoLintDelay, lintPreset, lintRuleOverrides, disabledLintKinds, addToDict, dialect };
 }
 
 function parseLintPreset(value: JSONValue): LintPreset {
@@ -58,6 +67,14 @@ function parseAutoLintDelay(value: JSONValue): number {
   }
 
   return 1000;
+}
+
+function parseDialect(value: JSONValue): DialectName {
+  if (typeof value === 'string' && dialectNames.includes(value)) {
+    return value as DialectName;
+  }
+
+  return 'American';
 }
 
 function asObject(value: JSONValue | undefined): JSONObject | undefined {

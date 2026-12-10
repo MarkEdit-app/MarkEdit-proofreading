@@ -121,6 +121,30 @@ describe('proofreading settings', () => {
     }).autoLintDelay).toBe(1000);
   });
 
+  it('defaults dialect to American', () => {
+    expect(getProofreadingSettings(undefined).dialect).toBe('American');
+
+    expect(getProofreadingSettings({
+      'extension.markeditProofreading': {},
+    }).dialect).toBe('American');
+  });
+
+  it('parses a supported dialect', () => {
+    for (const dialect of ['American', 'British', 'Australian', 'Canadian', 'Indian']) {
+      expect(getProofreadingSettings({
+        'extension.markeditProofreading': { dialect },
+      }).dialect).toBe(dialect);
+    }
+  });
+
+  it('falls back to American for unsupported dialect values', () => {
+    for (const dialect of ['australian', 'en-AU', 'Klingon', 2, null]) {
+      expect(getProofreadingSettings({
+        'extension.markeditProofreading': { dialect },
+      }).dialect).toBe('American');
+    }
+  });
+
   it('defaults addToDict to true and allows disabling', () => {
     expect(getProofreadingSettings(undefined).addToDict).toBe(true);
 
