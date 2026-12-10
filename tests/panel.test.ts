@@ -107,7 +107,7 @@ describe('cardContentCSS', () => {
   it('includes dark mode overrides for shared elements', () => {
     const css = cardContentCSS();
     expect(css).toContain('@media (prefers-color-scheme: dark)');
-    expect(css).toMatch(/\.harper-btn\s*\{[^}]*background:\s*#323639/);
-    expect(css).toMatch(/\.harper-ignore\s*\{[^}]*border-color:\s*#555/);
+    expect(css).toMatch(/\.harper-btn\s*\{[^}]*background:\s*var\(--harper-button-background, #323639\)/);
+    expect(css).toMatch(/\.harper-ignore\s*\{[^}]*border-color:\s*var\(--harper-button-border, #555\)/);
   });
 });

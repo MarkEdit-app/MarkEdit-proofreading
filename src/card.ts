@@ -127,9 +127,9 @@ export function cardContentCSS(): string {
   align-items: center;
 }
 .harper-btn {
-  border: 1px solid #d0d7de;
+  border: 1px solid var(--harper-button-border, #d0d7de);
   border-radius: 6px;
-  background: #f6f8fa;
+  background: var(--harper-button-background, #f6f8fa);
   color: #24292f;
   cursor: pointer;
   font-weight: 500;
@@ -138,14 +138,14 @@ export function cardContentCSS(): string {
   transition: background 0.15s, border-color 0.15s;
 }
 .harper-btn:hover {
-  background: #eaeef2;
-  border-color: #afb8c1;
+  background: var(--harper-button-hover-background, #eaeef2);
+  border-color: var(--harper-button-hover-border, #afb8c1);
 }
 .harper-btn:active {
-  background: #d8dee4;
+  background: var(--harper-button-active-background, #d8dee4);
 }
 .harper-ignore {
-  border: 1px solid #c0c0c0;
+  border: 1px solid var(--harper-button-border, #c0c0c0);
   border-radius: 6px;
   background: transparent;
   color: #555;
@@ -156,7 +156,7 @@ export function cardContentCSS(): string {
   margin-left: auto;
   transition: background 0.15s, border-color 0.15s;
 }
-.harper-ignore:hover { background: rgba(0, 0, 0, 0.05); border-color: #999; }
+.harper-ignore:hover { background: rgba(0, 0, 0, 0.05); border-color: var(--harper-button-hover-border, #999); }
 .harper-ignore:active { background: rgba(0, 0, 0, 0.08); }
 `;
 
@@ -167,20 +167,20 @@ export function cardContentCSS(): string {
     background: color-mix(in srgb, var(--harper-kind-color-dark, ${fallbackDark}) 15%, transparent);
   }
   .harper-btn {
-    border-color: #464a4f;
-    background: #323639;
+    border-color: var(--harper-button-border, #464a4f);
+    background: var(--harper-button-background, #323639);
     color: #e2e4e8;
   }
   .harper-btn:hover {
-    background: #3a3e42;
-    border-color: #525659;
+    background: var(--harper-button-hover-background, #3a3e42);
+    border-color: var(--harper-button-hover-border, #525659);
   }
-  .harper-btn:active { background: #42464a; }
+  .harper-btn:active { background: var(--harper-button-active-background, #42464a); }
   .harper-ignore {
-    border-color: #555;
+    border-color: var(--harper-button-border, #555);
     color: #bbb;
   }
-  .harper-ignore:hover { background: rgba(255, 255, 255, 0.08); border-color: #666; }
+  .harper-ignore:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--harper-button-hover-border, #666); }
   .harper-ignore:active { background: rgba(255, 255, 255, 0.12); }
 }
 `;

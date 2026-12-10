@@ -79,8 +79,15 @@ export const tooltipHandlers = EditorView.domEventHandlers({
 
 // Tooltip-specific CSS — container, backdrop, close button, and size overrides
 // for the shared `.harper-msg`, `.harper-btn`, `.harper-ignore` base styles.
+// Without an editor color, button tint variables stay invalid so the base defaults apply.
 export const tooltipCSS = `
   .harper-card {
+    --harper-tint-color: color-mix(in srgb, var(--markedit-editor-background-color) 70%, #fff);
+    --harper-button-background: color-mix(in srgb, var(--harper-tint-color) 95%, black);
+    --harper-button-hover-background: color-mix(in srgb, var(--harper-tint-color) 90%, black);
+    --harper-button-active-background: color-mix(in srgb, var(--harper-tint-color) 85%, black);
+    --harper-button-border: color-mix(in srgb, var(--harper-tint-color) 80%, black);
+    --harper-button-hover-border: color-mix(in srgb, var(--harper-tint-color) 70%, black);
     position: relative;
     border-radius: 10px;
     overflow: hidden;
@@ -90,7 +97,7 @@ export const tooltipCSS = `
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
-    background: rgba(255, 255, 255, 0.4);
+    background: color-mix(in srgb, var(--harper-tint-color, #fff) 40%, transparent);
     border: 1px solid rgba(0, 0, 0, 0.2) !important;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 1px 6px rgba(0, 0, 0, 0.1);
   }
@@ -98,7 +105,7 @@ export const tooltipCSS = `
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--harper-tint-color, #fff) 70%, transparent);
     pointer-events: none;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -128,12 +135,18 @@ export const tooltipCSS = `
   .harper-card .harper-ignore { padding: 2px 6px; font-size: 12px; }
   @media (prefers-color-scheme: dark) {
     .harper-card {
-      background: rgba(40, 40, 40, 0.4);
+      --harper-tint-color: color-mix(in srgb, var(--markedit-editor-background-color) 70%, #282828);
+      --harper-button-background: color-mix(in srgb, var(--harper-tint-color) 95%, white);
+      --harper-button-hover-background: color-mix(in srgb, var(--harper-tint-color) 90%, white);
+      --harper-button-active-background: color-mix(in srgb, var(--harper-tint-color) 85%, white);
+      --harper-button-border: color-mix(in srgb, var(--harper-tint-color) 80%, white);
+      --harper-button-hover-border: color-mix(in srgb, var(--harper-tint-color) 70%, white);
+      background: color-mix(in srgb, var(--harper-tint-color, #282828) 40%, transparent);
       border-color: rgba(255, 255, 255, 0.2) !important;
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 1px 6px rgba(0, 0, 0, 0.3);
     }
     .harper-card .harper-bg {
-      background: rgba(40, 40, 40, 0.7);
+      background: color-mix(in srgb, var(--harper-tint-color, #282828) 70%, transparent);
     }
     .harper-card .harper-close { color: #777; }
     .harper-card .harper-close:hover { color: #bbb; }
