@@ -111,7 +111,16 @@ export function buildCardContent(
 
 /** Shared base CSS for card content elements used by both tooltip and pane. */
 export function cardContentCSS(): string {
+  // Without an editor color, tint variables stay invalid so the base defaults apply.
   let css = `
+.harper-card, .harper-pane {
+  --harper-tint-color: color-mix(in srgb, var(--markedit-editor-background-color) 70%, #fff);
+  --harper-button-background: color-mix(in srgb, var(--harper-tint-color) 95%, black);
+  --harper-button-hover-background: color-mix(in srgb, var(--harper-tint-color) 90%, black);
+  --harper-button-active-background: color-mix(in srgb, var(--harper-tint-color) 85%, black);
+  --harper-button-border: color-mix(in srgb, var(--harper-tint-color) 80%, black);
+  --harper-button-hover-border: color-mix(in srgb, var(--harper-tint-color) 70%, black);
+}
 .harper-msg { line-height: 1.5; }
 .harper-msg p { margin: 0; }
 .harper-msg code {
@@ -162,6 +171,14 @@ export function cardContentCSS(): string {
 
   css += `
 @media (prefers-color-scheme: dark) {
+  .harper-card, .harper-pane {
+    --harper-tint-color: color-mix(in srgb, var(--markedit-editor-background-color) 70%, #282828);
+    --harper-button-background: color-mix(in srgb, var(--harper-tint-color) 95%, white);
+    --harper-button-hover-background: color-mix(in srgb, var(--harper-tint-color) 90%, white);
+    --harper-button-active-background: color-mix(in srgb, var(--harper-tint-color) 85%, white);
+    --harper-button-border: color-mix(in srgb, var(--harper-tint-color) 80%, white);
+    --harper-button-hover-border: color-mix(in srgb, var(--harper-tint-color) 70%, white);
+  }
   .harper-msg code {
     color: var(--harper-kind-color-dark, #f0f0f0);
     background: color-mix(in srgb, var(--harper-kind-color-dark, ${fallbackDark}) 15%, transparent);

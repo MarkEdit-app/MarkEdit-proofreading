@@ -338,7 +338,7 @@ export function paneCSS(): string {
   width: ${paneWidth}px;
   font-family: ${systemFont};
   border-left: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.6);
+  background: color-mix(in srgb, var(--harper-tint-color, #fff) 60%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   display: flex;
@@ -519,7 +519,7 @@ export function paneCSS(): string {
   css += `
 @media (prefers-color-scheme: dark) {
   .harper-pane {
-    background: rgba(30, 30, 30, 0.6);
+    background: color-mix(in srgb, var(--harper-tint-color, #1e1e1e) 60%, transparent);
     border-left-color: rgba(255, 255, 255, 0.1);
   }
   .harper-pane-header {
