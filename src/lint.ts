@@ -1,12 +1,13 @@
-import { LocalLinter, binary, type LintConfig } from 'harper.js';
+import { Dialect, LocalLinter, binary, type LintConfig } from 'harper.js';
 import { MarkEdit } from 'markedit-api';
 import { getProofreadingSettings } from './settings';
 import { presetDisabledRules } from './rules';
 import { presetDisabledKinds } from './kinds';
 import { loadWords, saveWords } from './dict';
 
-const linter = new LocalLinter({ binary });
-const settings = getProofreadingSettings(MarkEdit.userSettings);
+const settings = getProofreadingSettings(MarkEdit.userSettings, navigator.language);
+// Set at construction: setDialect() rebuilds the inner linter, which would drop later rule config and words
+const linter = new LocalLinter({ binary, dialect: Dialect[settings.dialect] });
 const disabledKinds = resolveDisabledKinds();
 const linterReady = configureLinter().catch(error => {
   console.warn('[MarkEdit-proofreading] Failed to configure linter.', error);
