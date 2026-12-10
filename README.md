@@ -38,7 +38,7 @@ You can customize behavior from `settings.json` with the `extension.markeditProo
 
 - `autoLintDelay`: Delay in milliseconds before automatic proofreading runs after a document change (default: `1000`). Set to `-1` to disable automatic proofreading entirely (use "Proofread Now" to lint on demand).
 - `addToDict`: When `true` (default), clicking "Ignore" on a flagged word also adds it to a personal dictionary so it won't be flagged in future sessions. Set to `false` to disable this behavior.
-- `dialect`: English dialect for spelling checks and suggestions: `"American"` (default), `"British"`, `"Australian"`, `"Canadian"`, or `"Indian"`.
+- `dialect`: English dialect for spelling checks and suggestions: `"American"`, `"British"`, `"Australian"`, `"Canadian"`, or `"Indian"`. Defaults to the system language (e.g. `en-AU` uses `"Australian"`, `en-NZ` and `en-IE` use `"British"`), or `"American"` when the system language has no matching dialect.
 - `lintPreset`: `"strict"` (default), `"standard"`, or `"relaxed"`.
 - `lintRuleOverrides`: Per-rule overrides (`true` / `false` / `null`) applied on top of the preset.
 - `disabledLintKinds`: Additional lint kinds to filter out. Available kinds:

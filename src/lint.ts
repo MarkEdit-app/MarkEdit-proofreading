@@ -5,7 +5,7 @@ import { presetDisabledRules } from './rules';
 import { presetDisabledKinds } from './kinds';
 import { loadWords, saveWords } from './dict';
 
-const settings = getProofreadingSettings(MarkEdit.userSettings);
+const settings = getProofreadingSettings(MarkEdit.userSettings, navigator.language);
 // Set at construction: setDialect() rebuilds the inner linter, which would drop later rule config and words
 const linter = new LocalLinter({ binary, dialect: Dialect[settings.dialect] });
 const disabledKinds = resolveDisabledKinds();
