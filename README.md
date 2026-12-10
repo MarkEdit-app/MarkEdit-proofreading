@@ -25,6 +25,7 @@ You can customize behavior from `settings.json` with the `extension.markeditProo
   "extension.markeditProofreading": {
     "autoLintDelay": 1000,
     "addToDict": true,
+    "isolateEnglish": false,
     "dialect": "British",
     "lintPreset": "relaxed",
     "lintRuleOverrides": {
@@ -38,6 +39,7 @@ You can customize behavior from `settings.json` with the `extension.markeditProo
 
 - `autoLintDelay`: Delay in milliseconds before automatic proofreading runs after a document change (default: `1000`). Set to `-1` to disable automatic proofreading entirely (use "Proofread Now" to lint on demand).
 - `addToDict`: When `true` (default), clicking "Ignore" on a flagged word also adds it to a personal dictionary so it won't be flagged in future sessions. Set to `false` to disable this behavior.
+- `isolateEnglish`: When `true`, skips text Harper considers unlikely to be English (default: `false`). Useful for multilingual documents, but detection is heuristic and may also skip short English passages or passages with many spelling errors. This does not enable proofreading in other languages.
 - `dialect`: English dialect for spelling checks and suggestions: `"American"`, `"British"`, `"Australian"`, `"Canadian"`, or `"Indian"`. Defaults to the system language (e.g. `en-AU` uses `"Australian"`, `en-NZ` and `en-IE` use `"British"`), or `"American"` when the system language has no matching dialect.
 - `lintPreset`: `"strict"` (default), `"standard"`, or `"relaxed"`.
 - `lintRuleOverrides`: Per-rule overrides (`true` / `false` / `null`) applied on top of the preset.
@@ -45,10 +47,16 @@ You can customize behavior from `settings.json` with the `extension.markeditProo
   - `Agreement`, `BoundaryError`, `Capitalization`, `Eggcorn`, `Enhancement`
   - `Formatting`, `Grammar`, `Malapropism`, `Miscellaneous`, `Nonstandard`
   - `Punctuation`, `Readability`, `Redundancy`, `Regionalism`, `Repetition`
-  - `Spelling`, `Style`, `Typo`, `Usage`, `WordChoice`
+  - `Spelling`, `Style`, `Typo`, `Usage`, `WordChoice`, `WordOrder`
 
 For a full list of available rule names, see:
 https://writewithharper.com/docs/rules
+
+## Ignoring Problems
+
+"Ignore All" in the Proofread menu or Problems sidebar suppresses the current document's eligible findings, including overlapping findings hidden by Harper. It respects the configured preset, disabled kinds, and English-only filtering. Unlike the individual "Ignore" action, it does not add words to the dictionary.
+
+Ignored findings stay suppressed on subsequent proofreading runs in the current document session, but may return if their surrounding context changes. Ignores are not shared with other documents or saved to disk; reopening the document clears them. Use "Reset Ignored Problems" in the Proofread menu to clear the current document's ignores and proofread it again.
 
 ## Dictionary
 

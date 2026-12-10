@@ -31,6 +31,7 @@ export interface ProofreadingSettings {
   lintRuleOverrides: LintConfig;
   disabledLintKinds: string[];
   addToDict: boolean;
+  isolateEnglish: boolean;
   dialect: DialectName;
 }
 
@@ -43,6 +44,7 @@ export function getProofreadingSettings(userSettings: JSONObject | undefined, lo
     lintRuleOverrides: {},
     disabledLintKinds: [],
     addToDict: true,
+    isolateEnglish: false,
     dialect: localeDialect,
   };
 
@@ -61,9 +63,10 @@ export function getProofreadingSettings(userSettings: JSONObject | undefined, lo
 
   const disabledLintKinds = parseStringArray(raw.disabledLintKinds);
   const addToDict = raw.addToDict !== false;
+  const isolateEnglish = raw.isolateEnglish === true;
   const dialect = parseDialect(raw.dialect, localeDialect);
 
-  return { autoLintDelay, lintPreset, lintRuleOverrides, disabledLintKinds, addToDict, dialect };
+  return { autoLintDelay, lintPreset, lintRuleOverrides, disabledLintKinds, addToDict, isolateEnglish, dialect };
 }
 
 function parseLintPreset(value: JSONValue): LintPreset {

@@ -16,9 +16,22 @@ const linterReady = configureLinter().catch(error => {
 
 export const shouldAddToDict = settings.addToDict;
 
-export async function lint(text: string) {
-  await linterReady;
-  const lints = await linter.lint(text);
+let lintQueue = Promise.resolve();
+
+export function lint(text: string, ignoredLints?: string) {
+  return withIgnoredLints(ignoredLints, () => lintText(text));
+}
+
+export function ignoreAllLints(text: string, ignoredLints?: string): Promise<string> {
+  return withIgnoredLints(ignoredLints, async () => {
+    const lints = await lintText(text, false);
+    await linter.ignoreLints(text, lints);
+    return linter.exportIgnoredLints();
+  });
+}
+
+async function lintText(text: string, dedup = true) {
+  const lints = await linter.lint(text, { dedup, isolateEnglish: settings.isolateEnglish });
 
   // Post-filter by kind as a safety net for rules not covered by the static lists
   if (disabledKinds.size === 0) {
@@ -26,6 +39,25 @@ export async function lint(text: string) {
   }
 
   return lints.filter(lint => !disabledKinds.has(lint.lint_kind()));
+}
+
+async function withIgnoredLints<T>(ignoredLints: string | undefined, action: () => Promise<T>): Promise<T> {
+  // The shared linter must not mix ignore lists from concurrent document requests.
+  const previous = lintQueue;
+  let release!: () => void;
+  lintQueue = new Promise<void>(resolve => { release = resolve; });
+  await previous;
+
+  try {
+    await linterReady;
+    await linter.clearIgnoredLints();
+    if (ignoredLints !== undefined) {
+      await linter.importIgnoredLints(ignoredLints);
+    }
+    return await action();
+  } finally {
+    release();
+  }
 }
 
 export async function resetDictionary(): Promise<void> {

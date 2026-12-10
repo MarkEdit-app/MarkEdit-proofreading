@@ -7,6 +7,7 @@ import type { Diagnostic } from './decoration';
 import { setAccentColor, findDiagnostic, buildCardContent, injectCardCSS } from './card';
 import { closeSvg, systemFont } from './const';
 import { injectStyleSheet } from './styling';
+import { ignoreAll } from './proofread';
 
 const paneWidth = 290;
 
@@ -166,7 +167,7 @@ function renderPane(dom: HTMLElement, view: EditorView) {
   ignoreAllBtn.className = 'harper-pane-action';
   ignoreAllBtn.textContent = 'Ignore All';
   ignoreAllBtn.onclick = () => {
-    view.dispatch({ effects: [setDiagnosticsEffect.of([]), togglePanelEffect.of(false)] });
+    void ignoreAll(view, [togglePanelEffect.of(false)]);
   };
   headerActions.appendChild(ignoreAllBtn);
 

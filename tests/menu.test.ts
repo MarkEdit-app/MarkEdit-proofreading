@@ -9,7 +9,7 @@ describe('buildMenuItem', () => {
     expect(item.icon).toBe('text.badge.checkmark');
 
     const children = item.children!;
-    expect(children).toHaveLength(8);
+    expect(children).toHaveLength(9);
 
     expect(children[0].title).toBe('Proofread Now');
     expect(typeof children[0].action).toBe('function');
@@ -22,15 +22,18 @@ describe('buildMenuItem', () => {
     expect(children[3].title).toBe('Ignore All');
     expect(typeof children[3].action).toBe('function');
 
-    expect(children[4].title).toBe('Reset Dictionary');
+    expect(children[4].title).toBe('Reset Ignored Problems');
     expect(typeof children[4].action).toBe('function');
 
-    expect(children[5].separator).toBe(true);
+    expect(children[5].title).toBe('Reset Dictionary');
+    expect(typeof children[5].action).toBe('function');
 
-    expect(children[6].title).toMatch(/^Version \S+/);
-    expect(typeof children[6].action).toBe('function');
+    expect(children[6].separator).toBe(true);
 
-    expect(children[7].title).toBe('Check Releases (GitHub)');
+    expect(children[7].title).toMatch(/^Version \S+/);
     expect(typeof children[7].action).toBe('function');
+
+    expect(children[8].title).toBe('Check Releases (GitHub)');
+    expect(typeof children[8].action).toBe('function');
   });
 });

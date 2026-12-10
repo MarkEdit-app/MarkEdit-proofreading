@@ -1,7 +1,7 @@
 import { MarkEdit } from 'markedit-api';
 import type { MenuItem } from 'markedit-api';
-import { setDiagnosticsEffect, lintToDiagnostic } from './decoration';
-import { lint, resetDictionary } from './lint';
+import { resetDictionary } from './lint';
+import { proofread, ignoreAll, resetIgnoredProblems } from './proofread';
 import { togglePanelEffect } from './panel';
 import { setClickTooltip } from './tooltip';
 import { repoUrl } from './const';
@@ -22,7 +22,11 @@ export function buildMenuItem(): MenuItem {
       { separator: true },
       {
         title: 'Ignore All',
-        action: ignoreAll,
+        action: () => ignoreAll(MarkEdit.editorView),
+      },
+      {
+        title: 'Reset Ignored Problems',
+        action: () => resetIgnoredProblems(MarkEdit.editorView),
       },
       {
         title: 'Reset Dictionary',
@@ -53,35 +57,12 @@ export function buildMenuItem(): MenuItem {
 }
 
 async function proofreadNow() {
-  const view = MarkEdit.editorView;
-  const doc = view.state.doc;
-  const text = doc.toString();
-  const lints = await lint(text);
-
-  // Bail out if the document changed during linting
-  if (view.state.doc !== doc) return;
-
-  view.dispatch({ effects: setDiagnosticsEffect.of(lints.map(lintToDiagnostic)) });
-}
-
-function ignoreAll() {
-  MarkEdit.editorView.dispatch({ effects: setDiagnosticsEffect.of([]) });
+  await proofread(MarkEdit.editorView);
 }
 
 async function reviewProblems() {
-  const view = MarkEdit.editorView;
-  const doc = view.state.doc;
-  const text = doc.toString();
-  const lints = await lint(text);
-
-  // Bail out if the document changed during linting
-  if (view.state.doc !== doc) return;
-
-  view.dispatch({
-    effects: [
-      setClickTooltip.of(null),
-      setDiagnosticsEffect.of(lints.map(lintToDiagnostic)),
-      togglePanelEffect.of(true),
-    ],
-  });
+  await proofread(MarkEdit.editorView, [
+    setClickTooltip.of(null),
+    togglePanelEffect.of(true),
+  ]);
 }

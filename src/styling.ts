@@ -1,4 +1,5 @@
 import { EditorView } from '@codemirror/view';
+import type { LintKind } from 'harper.js';
 
 // Harper lint kind → color, from packages/lint-framework/src/lint/lintKindColor.ts
 export const kindColors: Record<string, string> = {
@@ -22,7 +23,8 @@ export const kindColors: Record<string, string> = {
   Typo: '#FF6B35',
   Usage: '#1E90FF',
   WordChoice: '#228B22',
-};
+  WordOrder: '#4D4DFF',
+} satisfies Record<LintKind, string>;
 
 // Brighter variants for dark backgrounds
 export const kindColorsDark: Record<string, string> = {
@@ -46,7 +48,8 @@ export const kindColorsDark: Record<string, string> = {
   Typo: '#FFB088',
   Usage: '#80C8FF',
   WordChoice: '#6AEE9A',
-};
+  WordOrder: '#A3A3FF',
+} satisfies Record<LintKind, string>;
 
 export const fallback = '#6c757d';
 export const fallbackDark = '#B8C0CC';

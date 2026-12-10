@@ -3,11 +3,11 @@ import type { ViewUpdate } from '@codemirror/view';
 import type { Extension } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { MarkEdit } from 'markedit-api';
-import { diagnosticsField, setDiagnosticsEffect, lintToDiagnostic } from './decoration';
+import { diagnosticsField } from './decoration';
 import { clickTooltipField, tooltipHandlers } from './tooltip';
 import { panelExtension } from './panel';
 import { baseTheme, kindCSS, injectStyleSheet } from './styling';
-import { lint } from './lint';
+import { ignoredLintsField, proofreadingLifecycle, proofread } from './proofread';
 import { getProofreadingSettings } from './settings';
 
 const { autoLintDelay } = getProofreadingSettings(MarkEdit.userSettings);
@@ -32,19 +32,7 @@ const lintScheduler = ViewPlugin.fromClass(class {
 
   scheduleLint() {
     clearTimeout(this.timeout);
-    this.timeout = setTimeout(() => { void this.runLint(); }, autoLintDelay);
-  }
-
-  async runLint() {
-    const doc = this.view.state.doc;
-    const text = doc.toString();
-    const lints = await lint(text);
-
-    if (this.view.state.doc !== doc) {
-      return;
-    }
-
-    this.view.dispatch({ effects: setDiagnosticsEffect.of(lints.map(lintToDiagnostic)) });
+    this.timeout = setTimeout(() => { void proofread(this.view); }, autoLintDelay);
   }
 
   destroy() {
@@ -53,7 +41,7 @@ const lintScheduler = ViewPlugin.fromClass(class {
 });
 
 export function proofreadingExtension(): Extension {
-  const extensions: Extension[] = [diagnosticsField, clickTooltipField, tooltipHandlers, panelExtension, baseTheme, kindStyleInjector];
+  const extensions: Extension[] = [diagnosticsField, ignoredLintsField, proofreadingLifecycle, clickTooltipField, tooltipHandlers, panelExtension, baseTheme, kindStyleInjector];
 
   if (autoLintDelay !== -1) {
     extensions.push(lintScheduler);

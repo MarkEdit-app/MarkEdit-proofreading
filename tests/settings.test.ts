@@ -12,6 +12,15 @@ describe('proofreading settings', () => {
     expect(settings.lintRuleOverrides).toEqual({});
     expect(settings.disabledLintKinds).toEqual([]);
     expect(settings.addToDict).toBe(true);
+    expect(settings.isolateEnglish).toBe(false);
+  });
+
+  it('only enables English isolation for an explicit true value', () => {
+    for (const value of [true, false, 'true', 1, null]) {
+      expect(getProofreadingSettings({
+        'extension.markeditProofreading': { isolateEnglish: value },
+      }).isolateEnglish).toBe(value === true);
+    }
   });
 
   it('parses lint preset, per-rule overrides from user settings', () => {
